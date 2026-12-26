@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #F8F6F1;
+  --color-champagne: #C6A66B;
+  --color-champagne-light: #DFC79A;
+  --color-champagne-dark: #9E7E43;
+  --color-beige: #E9E1D5;
+  --color-charcoal: #202020;
+  --color-charcoal-soft: #3A3835;
+  --color-pure-white: #FFFFFF;
+
+  --font-serif: var(--font-cormorant), "Georgia", serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --bg-ivory: #F8F6F1;
+  --bg-beige: #E9E1D5;
+  --accent-gold: #C6A66B;
+  --ink-charcoal: #202020;
+  --pure-white: #FFFFFF;
+}
+
+html {
+  background-color: #F8F6F1;
+  color: #202020;
+  scroll-behavior: auto;
+}
+
+body {
+  background-color: #F8F6F1;
+  color: #202020;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: rgba(198, 166, 107, 0.28);
+  color: #202020;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F8F6F1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D6C8B4;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #C6A66B;
+}
+
+/* Glowing animated gold border for primary luxury CTAs */
+@keyframes gold-shimmer-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.cta-gold-glow {
+  position: relative;
+  isolation: isolate;
+}
+
+.cta-gold-glow::before {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from 0deg,
+    rgba(198, 166, 107, 0.25),
+    rgba(235, 212, 162, 0.95),
+    rgba(198, 166, 107, 0.2),
+    rgba(255, 255, 255, 0.7),
+    rgba(198, 166, 107, 0.35)
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  z-index: -1;
+  opacity: 0.85;
+  transition: opacity 0.35s ease, filter 0.35s ease;
+}
+
+.cta-gold-glow:hover::before {
+  opacity: 1;
+  filter: drop-shadow(0 0 12px rgba(198, 166, 107, 0.55));
+}
+
+/* Editorial hairlines */
+.hairline-gold {
+  background: linear-gradient(90deg, transparent, rgba(198, 166, 107, 0.65), transparent);
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
